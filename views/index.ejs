@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - SolarGreen Vietnam</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo">☀️</div>
+          <div class="company-info">
+            <h1>SolarGreen Vietnam</h1>
+            <p class="company-details">
+              <span>📍 Địa chỉ: 123 Nguyễn Huệ, Quận 1, TP.HCM</span>
+              <span>📞 Hotline: 0123-456-789</span>
+            </p>
+          </div>
+        </div>
+        <div class="auth-links">
+          <a href="/admin/login" class="btn-admin">Admin</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="/" class="nav-link active">Trang Chủ</a></li>
+        <li><a href="/products" class="nav-link">Sản Phẩm</a></li>
+        <li><a href="/systems" class="nav-link">Hệ Điện Mặt Trời</a></li>
+        <li><a href="/projects" class="nav-link">Dự Án</a></li>
+        <li><a href="/news" class="nav-link">Tin Tức</a></li>
+        <li><a href="/contact" class="nav-link">Liên Hệ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Năng Lượng Mặt Trời Sạch & Bền Vững</h1>
+        <p>Giải pháp năng lượng tái tạo cho tương lai xanh</p>
+        <a href="/products" class="btn btn-primary">Khám Phá Sản Phẩm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products-section">
+    <div class="container">
+      <h2>Sản Phẩm Nổi Bật</h2>
+      <div class="products-grid">
+        <% if (products && products.length > 0) { %>
+          <% products.forEach(product => { %>
+            <div class="product-card">
+              <div class="product-image">
+                <% if (product.image) { %>
+                  <img src="/uploads/<%= product.image %>" alt="<%= product.name %>">
+                <% } else { %>
+                  <div class="placeholder-image">📦</div>
+                <% } %>
+              </div>
+              <div class="product-info">
+                <h3><%= product.name %></h3>
+                <p class="product-power">💡 <%= product.power || 'N/A' %></p>
+                <p class="product-price"><%= product.price ? '₫' + product.price.toLocaleString('vi-VN') : 'Liên hệ' %></p>
+                <a href="/products/<%= product.id %>" class="btn btn-outline">Xem Chi Tiết</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="text-center">Chưa có sản phẩm</p>
+        <% } %>
+      </div>
+      <div class="text-center" style="margin-top: 2rem;">
+        <a href="/products" class="btn btn-primary">Xem Tất Cả Sản Phẩm</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="projects-section">
+    <div class="container">
+      <h2>Dự Án Nổi Bật</h2>
+      <div class="projects-grid">
+        <% if (projects && projects.length > 0) { %>
+          <% projects.forEach(project => { %>
+            <div class="project-card">
+              <div class="project-image">
+                <% if (project.image) { %>
+                  <img src="/uploads/<%= project.image %>" alt="<%= project.name %>">
+                <% } else { %>
+                  <div class="placeholder-image">🏢</div>
+                <% } %>
+              </div>
+              <div class="project-info">
+                <h3><%= project.name %></h3>
+                <p class="project-location">📍 <%= project.location %></p>
+                <p class="project-capacity">⚡ <%= project.capacity || 'N/A' %></p>
+                <a href="/projects/<%= project.id %>" class="btn btn-outline">Xem Chi Tiết</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="text-center">Chưa có dự án</p>
+        <% } %>
+      </div>
+      <div class="text-center" style="margin-top: 2rem;">
+        <a href="/projects" class="btn btn-primary">Xem Tất Cả Dự Án</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News -->
+  <section class="news-section">
+    <div class="container">
+      <h2>Tin Tức Mới Nhất</h2>
+      <div class="news-grid">
+        <% if (posts && posts.length > 0) { %>
+          <% posts.forEach(post => { %>
+            <div class="news-card">
+              <div class="news-image">
+                <% if (post.image) { %>
+                  <img src="/uploads/<%= post.image %>" alt="<%= post.title %>">
+                <% } else { %>
+                  <div class="placeholder-image">📰</div>
+                <% } %>
+              </div>
+              <div class="news-info">
+                <h3><%= post.title %></h3>
+                <p class="news-date">📅 <%= new Date(post.created_at).toLocaleDateString('vi-VN') %></p>
+                <p class="news-excerpt"><%= post.content.substring(0, 100) %>...</p>
+                <a href="/news/<%= post.id %>" class="btn btn-outline">Đọc Thêm</a>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="text-center">Chưa có bài viết</p>
+        <% } %>
+      </div>
+      <div class="text-center" style="margin-top: 2rem;">
+        <a href="/news" class="btn btn-primary">Xem Tất Cả Tin Tức</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Sẵn Sàng Chuyển Sang Năng Lượng Sạch?</h2>
+      <p>Liên hệ với chúng tôi ngay hôm nay để nhận tư vấn miễn phí</p>
+      <a href="/contact" class="btn btn-primary">Liên Hệ Ngay</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>SolarGreen Vietnam</h3>
+          <p>Chúng tôi cung cấp các giải pháp năng lượng mặt trời hàng đầu cho các gia đình và doanh nghiệp.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Liên Hệ</h3>
+          <p>📞 0123-456-789</p>
+          <p>📧 info@solargreenVN.com</p>
+          <p>📍 123 Nguyễn Huệ, Q1, TP.HCM</p>
+        </div>
+        <div class="footer-section">
+          <h3>Giờ Làm Việc</h3>
+          <p>Thứ 2 - Thứ 6: 08:00 - 17:00</p>
+          <p>Thứ 7: 09:00 - 12:00</p>
+          <p>Chủ Nhật: Nghỉ</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 SolarGreen Vietnam. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

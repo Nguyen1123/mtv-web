@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Bài Viết - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-panel">
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <h1>📰 Quản Lý Bài Viết</h1>
+      <div class="admin-user">
+        <span>Xin chào, <strong><%= admin %></strong></span>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">Đăng Xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <nav class="admin-sidebar">
+    <ul class="admin-menu">
+      <li><a href="/admin/dashboard" class="menu-item">📊 Dashboard</a></li>
+      <li><a href="/admin/products" class="menu-item">📦 Sản Phẩm</a></li>
+      <li><a href="/admin/posts" class="menu-item active">📰 Bài Viết</a></li>
+      <li><a href="/admin/projects" class="menu-item">🏢 Dự Án</a></li>
+      <li><a href="/admin/contacts" class="menu-item">📞 Liên Hệ</a></li>
+      <li><a href="/" class="menu-item">🏠 Trang Chủ</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="container">
+      <div class="content-header">
+        <h2>Danh Sách Bài Viết</h2>
+        <button id="addPostBtn" class="btn btn-primary">+ Viết Bài Mới</button>
+      </div>
+
+      <!-- Post Form Modal -->
+      <div id="postModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3 id="modalTitle">Viết Bài Viết Mới</h3>
+          <form id="postForm">
+            <div class="form-group">
+              <label>Tiêu Đề *</label>
+              <input type="text" id="postTitle" name="title" required>
+            </div>
+            <div class="form-group">
+              <label>Nội Dung *</label>
+              <textarea id="postContent" name="content" rows="6" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Hình Ảnh</label>
+              <input type="file" id="postImage" name="image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Posts Table -->
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tiêu Đề</th>
+            <th>Hình Ảnh</th>
+            <th>Ngày Tạo</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody id="postsList">
+          <% if (posts && posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+              <tr data-id="<%= post.id %>">
+                <td><%= post.id %></td>
+                <td><%= post.title %></td>
+                <td>
+                  <% if (post.image) { %>
+                    <img src="/uploads/<%= post.image %>" alt="<%= post.title %>" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                  <% } else { %>
+                    <span>Chưa có</span>
+                  <% } %>
+                </td>
+                <td><%= new Date(post.created_at).toLocaleDateString('vi-VN') %></td>
+                <td>
+                  <button class="btn btn-sm btn-edit" onclick="editPost(<%= post.id %>)">✏️ Sửa</button>
+                  <button class="btn btn-sm btn-danger" onclick="deletePost(<%= post.id %>)">🗑️ Xóa</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" class="text-center">Chưa có bài viết</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-posts.js"></script>
+</body>
+</html>

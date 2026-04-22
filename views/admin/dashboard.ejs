@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Admin SolarGreen Vietnam</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-panel">
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <h1>📊 Dashboard Admin</h1>
+      <div class="admin-user">
+        <span>Xin chào, <strong><%= admin %></strong></span>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">Đăng Xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <nav class="admin-sidebar">
+    <ul class="admin-menu">
+      <li><a href="/admin/dashboard" class="menu-item active">📊 Dashboard</a></li>
+      <li><a href="/admin/products" class="menu-item">📦 Sản Phẩm</a></li>
+      <li><a href="/admin/posts" class="menu-item">📰 Bài Viết</a></li>
+      <li><a href="/admin/projects" class="menu-item">🏢 Dự Án</a></li>
+      <li><a href="/admin/contacts" class="menu-item">📞 Liên Hệ</a></li>
+      <li><a href="/" class="menu-item">🏠 Trang Chủ</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="container">
+      <h2>Thống Kê Tổng Quan</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>📦 Sản Phẩm</h3>
+          <p class="stat-number"><%= productCount %></p>
+          <a href="/admin/products" class="stat-link">Quản Lý Sản Phẩm →</a>
+        </div>
+        <div class="stat-card">
+          <h3>📰 Bài Viết</h3>
+          <p class="stat-number"><%= postCount %></p>
+          <a href="/admin/posts" class="stat-link">Quản Lý Bài Viết →</a>
+        </div>
+        <div class="stat-card">
+          <h3>🏢 Dự Án</h3>
+          <p class="stat-number"><%= projectCount %></p>
+          <a href="/admin/projects" class="stat-link">Quản Lý Dự Án →</a>
+        </div>
+        <div class="stat-card">
+          <h3>📞 Liên Hệ</h3>
+          <p class="stat-number"><%= contactCount %></p>
+          <a href="/admin/contacts" class="stat-link">Xem Liên Hệ →</a>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h3>Hành Động Nhanh</h3>
+        <div class="action-buttons">
+          <a href="/admin/products" class="btn btn-primary">+ Thêm Sản Phẩm</a>
+          <a href="/admin/posts" class="btn btn-primary">+ Viết Bài</a>
+          <a href="/admin/projects" class="btn btn-primary">+ Thêm Dự Án</a>
+          <a href="/admin/contacts" class="btn btn-secondary">Xem Liên Hệ</a>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>ℹ️ Thông Tin Hữu Ích</h3>
+        <ul>
+          <li>✓ Tất cả dữ liệu được lưu trữ an toàn trong cơ sở dữ liệu MySQL</li>
+          <li>✓ Bạn có thể tải ảnh lên cho sản phẩm, bài viết và dự án</li>
+          <li>✓ Tất cả thay đổi sẽ được phản ánh ngay trên trang chủ</li>
+          <li>✓ Sử dụng JWT token để bảo mật API</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

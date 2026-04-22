@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Liên Hệ - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-panel">
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <h1>📞 Quản Lý Liên Hệ</h1>
+      <div class="admin-user">
+        <span>Xin chào, <strong><%= admin %></strong></span>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">Đăng Xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <nav class="admin-sidebar">
+    <ul class="admin-menu">
+      <li><a href="/admin/dashboard" class="menu-item">📊 Dashboard</a></li>
+      <li><a href="/admin/products" class="menu-item">📦 Sản Phẩm</a></li>
+      <li><a href="/admin/posts" class="menu-item">📰 Bài Viết</a></li>
+      <li><a href="/admin/projects" class="menu-item">🏢 Dự Án</a></li>
+      <li><a href="/admin/contacts" class="menu-item active">📞 Liên Hệ</a></li>
+      <li><a href="/" class="menu-item">🏠 Trang Chủ</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="container">
+      <div class="content-header">
+        <h2>Danh Sách Liên Hệ Từ Khách Hàng</h2>
+        <span class="total-contacts">Tổng: <%= contacts.length %> liên hệ</span>
+      </div>
+
+      <!-- Contacts Table -->
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Email</th>
+            <th>Số Điện Thoại</th>
+            <th>Tin Nhắn</th>
+            <th>Ngày Gửi</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody id="contactsList">
+          <% if (contacts && contacts.length > 0) { %>
+            <% contacts.forEach(contact => { %>
+              <tr data-id="<%= contact.id %>">
+                <td><%= contact.id %></td>
+                <td><strong><%= contact.name %></strong></td>
+                <td><%= contact.email || 'Chưa cung cấp' %></td>
+                <td><%= contact.phone %></td>
+                <td>
+                  <div class="message-preview">
+                    <%= contact.message.substring(0, 50) %>...
+                  </div>
+                  <button class="btn btn-sm btn-link" onclick="showMessage('<%= contact.id %>', '<%= contact.message.replace(/'/g, "\\'") %>')">Xem đầy đủ</button>
+                </td>
+                <td><%= new Date(contact.created_at).toLocaleDateString('vi-VN') %></td>
+                <td>
+                  <button class="btn btn-sm btn-danger" onclick="deleteContact(<%= contact.id %>)">🗑️ Xóa</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="7" class="text-center">Chưa có liên hệ nào</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Message Modal -->
+  <div id="messageModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Nội Dung Tin Nhắn</h3>
+      <p id="messageContent"></p>
+      <button class="btn btn-primary" onclick="closeMessageModal()">Đóng</button>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-contacts.js"></script>
+</body>
+</html>

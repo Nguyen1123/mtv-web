@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Sản Phẩm - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-panel">
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <h1>📦 Quản Lý Sản Phẩm</h1>
+      <div class="admin-user">
+        <span>Xin chào, <strong><%= admin %></strong></span>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">Đăng Xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <nav class="admin-sidebar">
+    <ul class="admin-menu">
+      <li><a href="/admin/dashboard" class="menu-item">📊 Dashboard</a></li>
+      <li><a href="/admin/products" class="menu-item active">📦 Sản Phẩm</a></li>
+      <li><a href="/admin/posts" class="menu-item">📰 Bài Viết</a></li>
+      <li><a href="/admin/projects" class="menu-item">🏢 Dự Án</a></li>
+      <li><a href="/admin/contacts" class="menu-item">📞 Liên Hệ</a></li>
+      <li><a href="/" class="menu-item">🏠 Trang Chủ</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="container">
+      <div class="content-header">
+        <h2>Danh Sách Sản Phẩm</h2>
+        <button id="addProductBtn" class="btn btn-primary">+ Thêm Sản Phẩm</button>
+      </div>
+
+      <!-- Product Form Modal -->
+      <div id="productModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3 id="modalTitle">Thêm Sản Phẩm Mới</h3>
+          <form id="productForm">
+            <div class="form-group">
+              <label>Tên Sản Phẩm *</label>
+              <input type="text" id="productName" name="name" required>
+            </div>
+            <div class="form-group">
+              <label>Mô Tả</label>
+              <textarea id="productDescription" name="description" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Công Suất</label>
+              <input type="text" id="productPower" name="power" placeholder="VD: 400W">
+            </div>
+            <div class="form-group">
+              <label>Giá</label>
+              <input type="number" id="productPrice" name="price" placeholder="VD: 5000000">
+            </div>
+            <div class="form-group">
+              <label>Hình Ảnh</label>
+              <input type="file" id="productImage" name="image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Công Suất</th>
+            <th>Giá</th>
+            <th>Hình Ảnh</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody id="productsList">
+          <% if (products && products.length > 0) { %>
+            <% products.forEach(product => { %>
+              <tr data-id="<%= product.id %>">
+                <td><%= product.id %></td>
+                <td><%= product.name %></td>
+                <td><%= product.power || 'N/A' %></td>
+                <td><%= product.price || 'N/A' %></td>
+                <td>
+                  <% if (product.image) { %>
+                    <img src="/uploads/<%= product.image %>" alt="<%= product.name %>" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                  <% } else { %>
+                    <span>Chưa có</span>
+                  <% } %>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-edit" onclick="editProduct(<%= product.id %>)">✏️ Sửa</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteProduct(<%= product.id %>)">🗑️ Xóa</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" class="text-center">Chưa có sản phẩm</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-products.js"></script>
+</body>
+</html>

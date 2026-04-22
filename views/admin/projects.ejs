@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Dự Án - Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-panel">
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-header-content">
+      <h1>🏢 Quản Lý Dự Án</h1>
+      <div class="admin-user">
+        <span>Xin chào, <strong><%= admin %></strong></span>
+        <a href="/admin/logout" class="btn btn-danger btn-sm">Đăng Xuất</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Sidebar -->
+  <nav class="admin-sidebar">
+    <ul class="admin-menu">
+      <li><a href="/admin/dashboard" class="menu-item">📊 Dashboard</a></li>
+      <li><a href="/admin/products" class="menu-item">📦 Sản Phẩm</a></li>
+      <li><a href="/admin/posts" class="menu-item">📰 Bài Viết</a></li>
+      <li><a href="/admin/projects" class="menu-item active">🏢 Dự Án</a></li>
+      <li><a href="/admin/contacts" class="menu-item">📞 Liên Hệ</a></li>
+      <li><a href="/" class="menu-item">🏠 Trang Chủ</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Content -->
+  <main class="admin-content">
+    <div class="container">
+      <div class="content-header">
+        <h2>Danh Sách Dự Án</h2>
+        <button id="addProjectBtn" class="btn btn-primary">+ Thêm Dự Án Mới</button>
+      </div>
+
+      <!-- Project Form Modal -->
+      <div id="projectModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3 id="modalTitle">Thêm Dự Án Mới</h3>
+          <form id="projectForm">
+            <div class="form-group">
+              <label>Tên Dự Án *</label>
+              <input type="text" id="projectName" name="name" required>
+            </div>
+            <div class="form-group">
+              <label>Địa Điểm *</label>
+              <input type="text" id="projectLocation" name="location" required>
+            </div>
+            <div class="form-group">
+              <label>Công Suất</label>
+              <input type="text" id="projectCapacity" name="capacity" placeholder="VD: 100kWp">
+            </div>
+            <div class="form-group">
+              <label>Mô Tả</label>
+              <textarea id="projectDescription" name="description" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Hình Ảnh</label>
+              <input type="file" id="projectImage" name="image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Projects Table -->
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Địa Điểm</th>
+            <th>Công Suất</th>
+            <th>Hình Ảnh</th>
+            <th>Hành Động</th>
+          </tr>
+        </thead>
+        <tbody id="projectsList">
+          <% if (projects && projects.length > 0) { %>
+            <% projects.forEach(project => { %>
+              <tr data-id="<%= project.id %>">
+                <td><%= project.id %></td>
+                <td><%= project.name %></td>
+                <td><%= project.location %></td>
+                <td><%= project.capacity || 'N/A' %></td>
+                <td>
+                  <% if (project.image) { %>
+                    <img src="/uploads/<%= project.image %>" alt="<%= project.name %>" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                  <% } else { %>
+                    <span>Chưa có</span>
+                  <% } %>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-edit" onclick="editProject(<%= project.id %>)">✏️ Sửa</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteProject(<%= project.id %>)">🗑️ Xóa</button>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" class="text-center">Chưa có dự án</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-projects.js"></script>
+</body>
+</html>
